@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .header {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0052d9; /* 腾讯蓝 */
+    }
+    .card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f9f9f9;
+    }
+    .info-item {
+      margin-bottom: 8px;
+    }
+    .label {
+      font-size: 12px;
+      color: #666;
+    }
+    .value {
+      font-size: 14px;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0052d9;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #003ead;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+      color: #2ba471;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">ChatNote</div>
+
+  
+  <div id="display-area" class="card" style="display: none;">
+    <div class="info-item">
+      <div class="label">标题</div>
+      <input id="title-input" type="text" value="" placeholder="未命名记录" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px;" />
+    </div>
+    <div class="info-item">
+      <div class="label">来源</div>
+      <div id="source" class="value">-</div>
+    </div>
+    <div class="info-item">
+      <div class="label">URL</div>
+      <div id="url" class="value">-</div>
+    </div>
+    <div class="info-item">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <div class="label">学科</div>
+        <button id="add-subject-in-popup" style="width: auto; padding: 2px 8px; font-size: 11px; margin-top: 0; background-color: white; color: #0052d9; border: 1px solid #0052d9;">+ 新建学科</button>
+      </div>
+      <select id="subject-select" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px;"></select>
+    </div>
+    <div class="info-item">
+      <div class="label">标签（用逗号分隔）</div>
+      <input id="tags-input" type="text" placeholder="例如：制度理论, 期末复习" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px;" />
+    </div>
+  </div>
+
+  <button id="scrape-btn">尝试抓取当前对话</button>
+  <button id="save-btn" style="display: none; margin-top: 10px; background-color: #2ba471;">保存记录</button>
+  <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+    <a href="#" id="view-records" style="color: #0052d9; text-decoration: none;">查看学习记录库 →</a>
+  </div>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ChatNote",
+
+  "version": "1.0",
+  "description": "基于 AI 聊天的学习知识索引插件",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://yuanbao.tencent.com/*"],
+      "js": ["src/content/content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/records/records.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
